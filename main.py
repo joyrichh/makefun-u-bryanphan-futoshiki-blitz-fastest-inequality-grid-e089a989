@@ -242,9 +242,12 @@ def main():
         with open("/input/" + name, "rb") as f:
             data = f.read()
         text = run(data)
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/" + name[:-3] + ".out", "w") as f:
+        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+        os.makedirs(out_dir, exist_ok=True)
+        out_path = os.path.join(out_dir, name[:-3] + ".out")
+        with open(out_path, "w") as f:
             f.write(text)
+        os.chmod(out_path, 0o644)
     else:
         sys.stdout.write(run(sys.stdin.buffer.read()))
 
